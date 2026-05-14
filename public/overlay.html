@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Location Overlay</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        font-family: Inter, Arial, sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        align-items: center;
+        background: transparent;
+        color: #ffffff;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      #location {
+        font-size: clamp(42px, 8vw, 120px);
+        font-weight: 900;
+        letter-spacing: 0;
+        line-height: 1;
+        max-width: 95vw;
+        overflow-wrap: anywhere;
+        padding: 0.08em 0.18em 0.12em;
+        text-align: center;
+        text-shadow:
+          0 4px 0 #000000,
+          0 0 18px rgba(0, 0, 0, 0.78),
+          0 0 32px rgba(0, 0, 0, 0.72);
+        transition: opacity 160ms ease, transform 160ms ease;
+      }
+
+      #location.updating {
+        opacity: 0.72;
+        transform: scale(0.985);
+      }
+    </style>
+  </head>
+  <body>
+    <main id="location">Ukendt</main>
+
+    <script>
+      const locationEl = document.getElementById("location");
+
+      async function refreshLocation() {
+        try {
+          locationEl.classList.add("updating");
+          const response = await fetch("/location", { cache: "no-store" });
+          if (!response.ok) return;
+
+          const data = await response.json();
+          locationEl.textContent = data.location || "Ukendt";
+        } finally {
+          window.setTimeout(() => locationEl.classList.remove("updating"), 120);
+        }
+      }
+
+      refreshLocation();
+      window.setInterval(refreshLocation, 2000);
+    </script>
+  </body>
+</html>

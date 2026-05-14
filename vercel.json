@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/setloc",
+      "destination": "/api/setloc"
+    },
+    {
+      "source": "/location",
+      "destination": "/api/location"
+    },
+    {
+      "source": "/overlay",
+      "destination": "/overlay.html"
+    }
+  ]
+}
